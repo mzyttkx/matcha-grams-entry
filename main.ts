@@ -27,6 +27,9 @@ function validate(text: string): void {
   }
   if (!/^[ -~\n]+$/.test(text)) throw new Error("recipe must be plain ASCII");
   if (text.trim().length === 0) throw new Error("recipe is empty");
+  // Ingredient grams (not the 350g glass) add to 2+30+8+120+180 = 340g.
+  const grams = [...text.matchAll(/(?:Sift|Add|Stir in|with|in) (\d+)g /g)].map((m) => Number(m[1]));
+  if (grams.reduce((a, b) => a + b, 0) !== 340) throw new Error("gram amounts drifted");
 }
 
 validate(recipe);
